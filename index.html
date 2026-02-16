@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlFinancePro - Gestão Financeira Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-elevated: #12121a;
+            --fg: #f0f0f5;
+            --muted: #6b6b7a;
+            --accent: #00d4aa;
+            --accent-glow: rgba(0, 212, 170, 0.3);
+            --card: #16161f;
+            --border: #2a2a35;
+            --danger: #ff6b6b;
+            --warning: #ffd93d;
+            --purple: #a78bfa;
+            --blue: #60a5fa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .gradient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            pointer-events: none;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .orb-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: -200px; right: -150px;
+        }
+
+        .orb-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+            bottom: 20%; left: -200px;
+        }
+
+        .orb-3 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+            top: 50%; right: -100px;
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background: rgba(10, 10, 15, 0.75);
+            transition: all 0.4s ease;
+        }
+
+        .nav-blur.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #00b894 100%);
+            color: var(--bg);
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before { left: 100%; }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fg);
+            font-weight: 500;
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(0, 212, 170, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(22, 22, 31, 0.9) 0%, rgba(18, 18, 26, 0.9) 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 212, 170, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.08);
+        }
+
+        .pricing-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .pricing-card:hover::before { opacity: 1; }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 30px 60px rgba(0, 212, 170, 0.15);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.08) 0%, var(--card) 100%);
+        }
+
+        .pricing-card.featured::before { opacity: 1; }
+
+        .feature-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.15) 0%, rgba(0, 212, 170, 0.05) 100%);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .solution-item:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.2);
+        }
+
+        .problem-item {
+            background: rgba(255, 107, 107, 0.05);
+            border: 1px solid rgba(255, 107, 107, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .problem-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateX(8px);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .solution-item {
+            background: rgba(0, 212, 170, 0.04);
+            border: 1px solid rgba(0, 212, 170, 0.12);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .solution-item:hover {
+            background: rgba(0, 212, 170, 0.1);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.1);
+        }
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            perspective: 1200px;
+        }
+
+        .dashboard-card {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+        }
+
+        .mini-chart-bar {
+            transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 0;
+        }
+
+        .mini-chart-bar.animated {
+            height: var(--target-height);
+        }
+
+        .progress-ring {
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .counter {
+            transition: all 0.3s;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: rgba(0, 212, 170, 0.3);
+            color: var(--accent);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--fg);
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .transaction-row {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        .transaction-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(4px);
+        }
+
+        /* Donut Chart */
+        .donut-segment {
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .donut-segment:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* Marquee */
+        .marquee-track {
+            display: flex;
+            gap: 24px;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-track:hover { animation-play-state: paused; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-12px) rotate(1deg); }
+            66% { transform: translateY(-6px) rotate(-1deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes drawLine {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .animate-fade-in.visible {
+            animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-fade-left.visible {
+            animation: fadeInLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-fade-right.visible {
+            animation: fadeInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-scale.visible {
+            animation: scaleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .float-animation { animation: float 8s ease-in-out infinite; }
+        .pulse-glow { animation: pulse-glow 5s ease-in-out infinite; }
+
+        .shimmer-bg {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open { transform: translateX(0); }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20bd5a;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(37, 211, 102, 0.3);
+        }
+
+        .glow-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.3;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 212, 170, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Tooltip */
+        .chart-tooltip {
+            position: absolute;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+
+        /* Smooth section transitions */
+        section {
+            position: relative;
+        }
+
+        .section-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            pointer-events: none;
+        }
+
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .line-chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .line-chart-path.animated {
+            stroke-dashoffset: 0;
+        }
+
+        .category-pill {
+            transition: all 0.3s ease;
+        }
+
+        .category-pill:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-grid">
+    <!-- Background Orbs -->
+    <div class="gradient-orb orb-1 pulse-glow"></div>
+    <div class="gradient-orb orb-2 pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="gradient-orb orb-3 pulse-glow" style="animation-delay: 4s;"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[#00b894] flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">ControlFinancePro</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#problema" class="text-[var(--muted)] hover:text-[var(--fg)] transition-colors relative group">
+                        Problema
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--accent)] transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#solucao" class="text-[var(--muted)] hover:text-[var(--fg)] transition-colors relative group">
+                        Solução
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--accent)] transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#dashboard" class="text-[var(--muted)] hover:text-[var(--fg)] transition-colors relative group">
+                        Dashboard
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--accent)] transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#planos" class="text-[var(--muted)] hover:text-[var(--fg)] transition-colors relative group">
+                        Planos
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--accent)] transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="https://controlfinancepro.vercel.app/" target="_blank" class="btn-primary">Acessar Sistema</a>
+                </div>
+
+                <button id="menuBtn" class="md:hidden p-2" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-72 bg-[var(--bg-elevated)] border-l border-[var(--border)] p-6 md:hidden">
+            <button id="closeMenu" class="absolute top-4 right-4 p-2" aria-label="Fechar menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="flex flex-col gap-6 mt-12">
+                <a href="#problema" class="text-lg text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Problema</a>
+                <a href="#solucao" class="text-lg text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Solução</a>
+                <a href="#dashboard" class="text-lg text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Dashboard</a>
+                <a href="#planos" class="text-lg text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Planos</a>
+                <a href="https://controlfinancepro.vercel.app/" target="_blank" class="btn-primary text-center mt-4">Acessar Sistema</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 py-20">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-fade-in">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] mb-6">
+                        <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+                        <span class="text-sm text-[var(--muted)]">Gestão financeira inteligente</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Chega de 
+                        <span class="text-[var(--danger)] relative">
+                            planilhas
+                            <svg class="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 200 8" fill="none">
+                                <path d="M1 6C50 1 150 1 199 6" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                            </svg>
+                        </span>
+                        <br>confusas.
+                    </h1>
+                    
+                    <p class="text-lg text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
+                        Organize suas finanças de forma simples e inteligente. Controle gastos, 
+                        metas e reservas em um único lugar, com visualização clara e objetiva.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://controlfinancepro.vercel.app/" target="_blank" class="btn-primary text-center text-lg">
+                            Acessar Sistema →
+                        </a>
+                        <a href="https://wa.me/5511985506908?text=Olá! Gostaria de saber mais sobre o ControlFinancePro" target="_blank" class="btn-secondary text-center">
+                            Saber Mais
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-[var(--border)]">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-[var(--accent)]" data-count="500">0+</div>
+                            <div class="text-sm text-[var(--muted)]">Usuários ativos</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-[var(--accent)]">R$ <span data-count="2">0</span>M+</div>
+                            <div class="text-sm text-[var(--muted)]">Gerenciados</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-[var(--accent)]" data-count="4.9">0</div>
+                            <div class="text-sm text-[var(--muted)]">Avaliação</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Dashboard Preview -->
+                <div class="relative dashboard-container animate-fade-in delay-300">
+                    <div class="glass-card p-6 dashboard-card float-animation">
+                        <!-- Top Bar -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[#00b894] flex items-center justify-center">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0a0f" stroke-width="2.5">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-semibold text-lg">Dashboard</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-[var(--muted)] bg-[var(--bg)] px-3 py-1.5 rounded-lg">Fev 2026</span>
+                                <div class="w-8 h-8 rounded-lg bg-[var(--bg)] flex items-center justify-center">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stats Grid -->
+                        <div class="grid grid-cols-3 gap-3 mb-5">
+                            <div class="bg-[var(--bg)] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-[var(--accent)]"></div>
+                                    <span class="text-[10px] text-[var(--muted)]">Receita</span>
+                                </div>
+                                <div class="text-lg font-bold text-[var(--accent)]">R$ 4.250</div>
+                                <div class="text-[10px] text-[var(--accent)] flex items-center gap-0.5">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                                    +12%
+                                </div>
+                            </div>
+                            <div class="bg-[var(--bg)] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-[var(--danger)]"></div>
+                                    <span class="text-[10px] text-[var(--muted)]">Despesas</span>
+                                </div>
+                                <div class="text-lg font-bold text-[var(--danger)]">R$ 2.780</div>
+                                <div class="text-[10px] text-[var(--danger)] flex items-center gap-0.5">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+                                    -5%
+                                </div>
+                            </div>
+                            <div class="bg-[var(--bg)] rounded-xl p-3">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-[var(--purple)]"></div>
+                                    <span class="text-[10px] text-[var(--muted)]">Saldo</span>
+                                </div>
+                                <div class="text-lg font-bold">R$ 1.470</div>
+                                <div class="text-[10px] text-[var(--accent)] flex items-center gap-0.5">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                                    +34%
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart -->
+                        <div class="bg-[var(--bg)] rounded-xl p-4 mb-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs text-[var(--muted)]">Gastos por semana</span>
+                                <span class="text-xs text-[var(--accent)]">Ver tudo</span>
+                            </div>
+                            <div class="flex items-end gap-2 h-16" id="heroChart">
+                                <div class="flex-1 bg-gradient-to-t from-[var(--accent)] to-[rgba(0,212,170,0.3)] rounded-t-md mini-chart-bar" style="--target-height: 45%"></div>
+                                <div class="flex-1 bg-gradient-to-t from-[var(--accent)] to-[rgba(0,212,170,0.3)] rounded-t-md mini-chart-bar" style="--target-height: 70%"></div>
+                                <div class="flex-1 bg-gradient-to-t from-[var(--accent)] to-[rgba(0,212,170,0.3)] rounded-t-md mini-chart-bar" style="--target-height: 55%"></div>
+                                <div class="flex-1 bg-gradient-to-t from-[var(--accent)] to-[rgba(0,212,170,0.3)] rounded-t-md mini-chart-bar opacity-80" style="--target-height: 90%"></div>
+                                <div class="flex-1 bg-gradient-to-t from-[var(--accent)] to-[rgba(0,212,170,0.3)] rounded-t-md mini-chart-bar" style="--target-height: 40%"></div>
+                                <div class="flex-1 bg-gradient-to-t from-[var(--purple)] to-[rgba(167,139,250,0.3)] rounded-t-md mini-chart-bar" style="--target-height: 65%"></div>
+                                <div class="flex-1 bg-gradient-to-t from-[var(--purple)] to-[rgba(167,139,250,0.3)] rounded-t-md mini-chart-bar" style="--target-height: 50%"></div>
+                            </div>
+                            <div class="flex justify-between mt-2">
+                                <span class="text-[9px] text-[var(--muted)]">Seg</span>
+                                <span class="text-[9px] text-[var(--muted)]">Ter</span>
+                                <span class="text-[9px] text-[var(--muted)]">Qua</span>
+                                <span class="text-[9px] text-[var(--muted)]">Qui</span>
+                                <span class="text-[9px] text-[var(--muted)]">Sex</span>
+                                <span class="text-[9px] text-[var(--muted)]">Sáb</span>
+                                <span class="text-[9px] text-[var(--muted)]">Dom</span>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between bg-[var(--bg)] rounded-lg p-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-[rgba(255,107,107,0.15)] flex items-center justify-center">
+                                        <span class="text-xs">🏠</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-medium">Aluguel</div>
+                                        <div class="text-[10px] text-[var(--muted)]">01/02</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[var(--danger)]">- R$ 1.200</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-[var(--bg)] rounded-lg p-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-[rgba(0,212,170,0.15)] flex items-center justify-center">
+                                        <span class="text-xs">💰</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-medium">Salário</div>
+                                        <div class="text-[10px] text-[var(--muted)]">05/02</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-[var(--accent)]">+ R$ 4.250</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Notification -->
+                    <div class="absolute -top-4 -right-4 glass-card p-3 animate-fade-in delay-500" style="animation: float 5s ease-in-out infinite 1s;">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[rgba(0,212,170,0.2)] flex items-center justify-center">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-[var(--muted)]">Meta atingida!</div>
+                                <div class="text-xs font-semibold">Reserva de emergência</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating VR Card -->
+                    <div class="absolute -bottom-4 -left-4 glass-card p-3 animate-fade-in delay-600" style="animation: float 6s ease-in-out infinite 2s;">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[rgba(167,139,250,0.2)] flex items-center justify-center">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                    <line x1="2" y1="10" x2="22" y2="10"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-[var(--muted)]">VR Disponível</div>
+                                <div class="text-xs font-semibold text-[var(--purple)]">R$ 485,00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Strip -->
+    <div class="py-6 border-y border-[var(--border)] overflow-hidden relative">
+        <div class="marquee-track">
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span> Dashboard intuitivo
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--purple)]"></span> Controle de VR
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span> Metas personalizadas
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--blue)]"></span> Lançamentos rápidos
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span> Reservas automáticas
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span> Gráficos interativos
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--danger)]"></span> Alertas inteligentes
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--purple)]"></span> Tema escuro
+            </span>
+            <!-- Duplicate for seamless loop -->
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span> Dashboard intuitivo
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--purple)]"></span> Controle de VR
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span> Metas personalizadas
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--blue)]"></span> Lançamentos rápidos
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span> Reservas automáticas
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span> Gráficos interativos
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--danger)]"></span> Alertas inteligentes
+            </span>
+            <span class="text-sm text-[var(--muted)] whitespace-nowrap flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--purple)]"></span> Tema escuro
+            </span>
+        </div>
+    </div>
+
+    <!-- Problem Section -->
+    <section id="problema" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in">
+                <span class="text-[var(--danger)] text-sm font-medium uppercase tracking-wider">O Problema</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">O caos das planilhas</h2>
+                <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto">
+                    Se você já tentou controlar suas finanças com planilhas, conhece bem essas dores:
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="problem-item animate-fade-in">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.2)] flex items-center justify-center flex-shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Fórmulas complicadas</h3>
+                            <p class="text-sm text-[var(--muted)]">Horas perdidas tentando entender porque a soma não bate.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-item animate-fade-in delay-100">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.2)] flex items-center justify-center flex-shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18M9 21V9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Visual confuso</h3>
+                            <p class="text-sm text-[var(--muted)]">Dados espalhados, sem uma visão clara da situação.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-item animate-fade-in delay-200">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.2)] flex items-center justify-center flex-shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Sem compartilhamento</h3>
+                            <p class="text-sm text-[var(--muted)]">Difícil compartilhar com a família ou parceiro(a).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-item animate-fade-in delay-300">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.2)] flex items-center justify-center flex-shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Sempre desatualizado</h3>
+                            <p class="text-sm text-[var(--muted)]">Esquece de atualizar e perde o controle real.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-item animate-fade-in delay-400">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.2)] flex items-center justify-center flex-shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Acesso limitado</h3>
+                            <p class="text-sm text-[var(--muted)]">Só consegue acessar no computador, nunca no celular.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-item animate-fade-in delay-500">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.2)] flex items-center justify-center flex-shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Dados perdidos</h3>
+                            <p class="text-sm text-[var(--muted)]">Arquivo corrompido ou apagado sem backup.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solucao" class="py-24 relative bg-[var(--bg-elevated)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in">
+                <span class="text-[var(--accent)] text-sm font-medium uppercase tracking-wider">A Solução</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">Controle total na palma da mão</h2>
+                <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto">
+                    O ControlFinancePro resolve todos esses problemas com uma interface moderna e intuitiva.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="solution-item animate-fade-in">
+                    <div class="feature-icon mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Lançamentos Rápidos</h3>
+                    <p class="text-sm text-[var(--muted)]">Adicione gastos e receitas em segundos, com categorias automáticas.</p>
+                </div>
+
+                <div class="solution-item animate-fade-in delay-100">
+                    <div class="feature-icon mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Dashboard Visual</h3>
+                    <p class="text-sm text-[var(--muted)]">Gráficos claros mostrando exatamente onde seu dinheiro está.</p>
+                </div>
+
+                <div class="solution-item animate-fade-in delay-200">
+                    <div class="feature-icon mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Metas e Reservas</h3>
+                    <p class="text-sm text-[var(--muted)]">Defina objetivos e acompanhe seu progresso automaticamente.</p>
+                </div>
+
+                <div class="solution-item animate-fade-in delay-300">
+                    <div class="feature-icon mb-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <line x1="2" y1="10" x2="22" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Vale Refeição</h3>
+                    <p class="text-sm text-[var(--muted)]">Controle separado para VR, com extrato e saldo dedicado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Showcase Section -->
+    <section id="dashboard" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in">
+                <span class="text-[var(--accent)] text-sm font-medium uppercase tracking-wider">Explore</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">Conheça cada tela</h2>
+                <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto">
+                    Navegue pelas principais telas do sistema e veja como é simples ter o controle total.
+                </p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in">
+                <button class="tab-btn active" data-tab="overview">
+                    📊 Visão Geral
+                </button>
+                <button class="tab-btn" data-tab="transactions">
+                    📋 Lançamentos
+                </button>
+                <button class="tab-btn" data-tab="goals">
+                    🎯 Metas
+                </button>
+                <button class="tab-btn" data-tab="vr">
+                    💳 Vale Refeição
+                </button>
+                <button class="tab-btn" data-tab="analytics">
+                    📈 Análises
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="max-w-5xl mx-auto">
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="tab-overview">
+                    <div class="glass-card p-6 sm:p-8 dashboard-card">
+                        <!-- Dashboard Header -->
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Visão Geral</h3>
+                                <p class="text-sm text-[var(--muted)]">Fevereiro 2026</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1.5 bg-[var(--bg)] rounded-lg text-xs text-[var(--muted)]">← Jan</span>
+                                <span class="px-3 py-1.5 bg-[rgba(0,212,170,0.1)] border border-[rgba(0,212,170,0.3)] rounded-lg text-xs text-[var(--accent)]">Fev</span>
+                                <span class="px-3 py-1.5 bg-[var(--bg)] rounded-lg text-xs text-[var(--muted)]">Mar →</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div class="stat-card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-3 h-3 rounded-full bg-[var(--accent)]"></div>
+                                    <span class="text-xs text-[var(--muted)]">Receita Total</span>
+                                </div>
+                                <div class="text-2xl font-bold text-[var(--accent)]">R$ 4.250</div>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                                    <span class="text-xs text-[var(--accent)]">+12% vs jan</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-3 h-3 rounded-full bg-[var(--danger)]"></div>
+                                    <span class="text-xs text-[var(--muted)]">Despesas</span>
+                                </div>
+                                <div class="text-2xl font-bold text-[var(--danger)]">R$ 2.780</div>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+                                    <span class="text-xs text-[var(--accent)]">-5% vs jan</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-3 h-3 rounded-full bg-[var(--purple)]"></div>
+                                    <span class="text-xs text-[var(--muted)]">Investido</span>
+                                </div>
+                                <div class="text-2xl font-bold text-[var(--purple)]">R$ 637</div>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <span class="text-xs text-[var(--muted)]">15% da receita</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-3 h-3 rounded-full bg-[var(--blue)]"></div>
+                                    <span class="text-xs text-[var(--muted)]">Saldo Livre</span>
+                                </div>
+                                <div class="text-2xl font-bold">R$ 833</div>
+                                <div class="flex items-center gap-1 mt-1">
+                                    <span class="text-xs text-[var(--accent)]">Meta: R$ 500 ✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart + Categories -->
+                        <div class="grid lg:grid-cols-5 gap-6">
+                            <!-- Line Chart -->
+                            <div class="lg:col-span-3 bg-[var(--bg)] rounded-2xl p-5">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-sm font-medium">Evolução Mensal</span>
+                                    <div class="flex gap-4">
+                                        <span class="flex items-center gap-1.5 text-xs text-[var(--muted)]">
+                                            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span> Receita
+                                        </span>
+                                        <span class="flex items-center gap-1.5 text-xs text-[var(--muted)]">
+                                            <span class="w-2 h-2 rounded-full bg-[var(--danger)]"></span> Despesas
+                                        </span>
+                                    </div>
+                                </div>
+                                <svg viewBox="0 0 400 150" class="w-full" id="lineChart">
+                                    <!-- Grid lines -->
+                                    <line x1="40" y1="20" x2="380" y2="20" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4"/>
+                                    <line x1="40" y1="55" x2="380" y2="55" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4"/>
+                                    <line x1="40" y1="90" x2="380" y2="90" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4"/>
+                                    <line x1="40" y1="125" x2="380" y2="125" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4"/>
+                                    
+                                    <!-- Y-axis labels -->
+                                    <text x="35" y="24" fill="var(--muted)" font-size="8" text-anchor="end">5k</text>
+                                    <text x="35" y="59" fill="var(--muted)" font-size="8" text-anchor="end">4k</text>
+                                    <text x="35" y="94" fill="var(--muted)" font-size="8" text-anchor="end">3k</text>
+                                    <text x="35" y="129" fill="var(--muted)" font-size="8" text-anchor="end">2k</text>
+                                    
+                                    <!-- X-axis labels -->
+                                    <text x="68" y="145" fill="var(--muted)" font-size="8" text-anchor="middle">Set</text>
+                                    <text x="124" y="145" fill="var(--muted)" font-size="8" text-anchor="middle">Out</text>
+                                    <text x="180" y="145" fill="var(--muted)" font-size="8" text-anchor="middle">Nov</text>
+                                    <text x="236" y="145" fill="var(--muted)" font-size="8" text-anchor="middle">Dez</text>
+                                    <text x="292" y="145" fill="var(--muted)" font-size="8" text-anchor="middle">Jan</text>
+                                    <text x="348" y="145" fill="var(--muted)" font-size="8" text-anchor="middle">Fev</text>
+                                    
+                                    <!-- Revenue line (gradient fill) -->
+                                    <defs>
+                                        <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3"/>
+                                            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                                        </linearGradient>
+                                        <linearGradient id="expenseGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="var(--danger)" stop-opacity="0.2"/>
+                                            <stop offset="100%" stop-color="var(--danger)" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    
+                                    <path d="M68,65 L124,55 L180,45 L236,50 L292,35 L348,30 L348,125 L68,125 Z" fill="url(#revenueGrad)" opacity="0.5"/>
+                                    <path class="line-chart-path" d="M68,65 L124,55 L180,45 L236,50 L292,35 L348,30" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    
+                                    <path d="M68,95 L124,90 L180,100 L236,85 L292,80 L348,75 L348,125 L68,125 Z" fill="url(#expenseGrad)" opacity="0.5"/>
+                                    <path class="line-chart-path" d="M68,95 L124,90 L180,100 L236,85 L292,80 L348,75" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.3s"/>
+                                    
+                                    <!-- Data points - Revenue -->
+                                    <circle cx="68" cy="65" r="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                                    <circle cx="124" cy="55" r="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                                    <circle cx="180" cy="45" r="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                                    <circle cx="236" cy="50" r="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                                    <circle cx="292" cy="35" r="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                                    <circle cx="348" cy="30" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                                    
+                                    <!-- Data points - Expenses -->
+                                    <circle cx="68" cy="95" r="4" fill="var(--bg)" stroke="var(--danger)" stroke-width="2"/>
+                                    <circle cx="124" cy="90" r="4" fill="var(--bg)" stroke="var(--danger)" stroke-width="2"/>
+                                    <circle cx="180" cy="100" r="4" fill="var(--bg)" stroke="var(--danger)" stroke-width="2"/>
+                                    <circle cx="236" cy="85" r="4" fill="var(--bg)" stroke="var(--danger)" stroke-width="2"/>
+                                    <circle cx="292" cy="80" r="4" fill="var(--bg)" stroke="var(--danger)" stroke-width="2"/>
+                                    <circle cx="348" cy="75" r="5" fill="var(--danger)" stroke="var(--bg)" stroke-width="2"/>
+                                </svg>
+                            </div>
+
+                            <!-- Categories Donut -->
+                            <div class="lg:col-span-2 bg-[var(--bg)] rounded-2xl p-5">
+                                <span class="text-sm font-medium">Categorias</span>
+                                <div class="flex justify-center my-4">
+                                    <div class="relative">
+                                        <svg width="140" height="140" viewBox="0 0 140 140">
+                                            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--border)" stroke-width="16"/>
+                                            <circle class="donut-segment" cx="70" cy="70" r="52" fill="none" stroke="var(--accent)" stroke-width="16" 
+                                                stroke-dasharray="114 213" stroke-dashoffset="0" transform="rotate(-90 70 70)"/>
+                                            <circle class="donut-segment" cx="70" cy="70" r="52" fill="none" stroke="var(--danger)" stroke-width="16" 
+                                                stroke-dasharray="82 245" stroke-dashoffset="-114" transform="rotate(-90 70 70)"/>
+                                            <circle class="donut-segment" cx="70" cy="70" r="52" fill="none" stroke="var(--purple)" stroke-width="16" 
+                                                stroke-dasharray="65 262" stroke-dashoffset="-196" transform="rotate(-90 70 70)"/>
+                                            <circle class="donut-segment" cx="70" cy="70" r="52" fill="none" stroke="var(--warning)" stroke-width="16" 
+                                                stroke-dasharray="49 278" stroke-dashoffset="-261" transform="rotate(-90 70 70)"/>
+                                        </svg>
+                                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                            <span class="text-lg font-bold">100%</span>
+                                            <span class="text-[10px] text-[var(--muted)]">Total</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>Moradia</span>
+                                        <span class="text-xs font-medium">35%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-[var(--danger)]"></span>Alimentação</span>
+                                        <span class="text-xs font-medium">25%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-[var(--purple)]"></span>Transporte</span>
+                                        <span class="text-xs font-medium">20%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Lazer</span>
+                                        <span class="text-xs font-medium">15%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Tab -->
+                <div class="tab-content" id="tab-transactions">
+                    <div class="glass-card p-6 sm:p-8 dashboard-card">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Lançamentos</h3>
+                                <p class="text-sm text-[var(--muted)]">Fevereiro 2026 · 24 registros</p>
+                            </div>
+                            <button class="px-4 py-2 bg-[var(--accent)] text-[var(--bg)] rounded-lg text-sm font-semibold flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Novo Lançamento
+                            </button>
+                        </div>
+
+                        <!-- Filter Pills -->
+                        <div class="flex gap-2 mb-6 flex-wrap">
+                            <span class="category-pill px-3 py-1.5 bg-[rgba(0,212,170,0.1)] border border-[rgba(0,212,170,0.3)] rounded-full text-xs text-[var(--accent)] cursor-pointer">Todos</span>
+                            <span class="category-pill px-3 py-1.5 bg-[var(--bg)] rounded-full text-xs text-[var(--muted)] cursor-pointer hover:bg-[rgba(0,212,170,0.05)]">Receitas</span>
+                            <span class="category-pill px-3 py-1.5 bg-[var(--bg)] rounded-full text-xs text-[var(--muted)] cursor-pointer hover:bg-[rgba(255,107,107,0.05)]">Despesas</span>
+                            <span class="category-pill px-3 py-1.5 bg-[var(--bg)] rounded-full text-xs text-[var(--muted)] cursor-pointer hover:bg-[rgba(167,139,250,0.05)]">Fixas</span>
+                        </div>
+
+                        <!-- Transaction List -->
+                        <div class="space-y-2">
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-[rgba(0,212,170,0.15)] flex items-center justify-center text-lg">💰</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Salário</div>
+                                        <div class="text-xs text-[var(--muted)]">05/02 · Receita</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-semibold text-[var(--accent)]">+ R$ 4.250,00</span>
+                                    <div class="text-[10px] text-[var(--muted)]">Recorrente</div>
+                                </div>
+                            </div>
+
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.15)] flex items-center justify-center text-lg">🏠</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Aluguel</div>
+                                        <div class="text-xs text-[var(--muted)]">01/02 · Moradia</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-semibold text-[var(--danger)]">- R$ 1.200,00</span>
+                                    <div class="text-[10px] text-[var(--muted)]">Fixa</div>
+                                </div>
+                            </div>
+
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-[rgba(255,107,107,0.15)] flex items-center justify-center text-lg">🛒</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Supermercado</div>
+                                        <div class="text-xs text-[var(--muted)]">08/02 · Alimentação</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-semibold text-[var(--danger)]">- R$ 387,50</span>
+                                    <div class="text-[10px] text-[var(--muted)]">Variável</div>
+                                </div>
+                            </div>
+
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-[rgba(167,139,250,0.15)] flex items-center justify-center text-lg">🚗</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Combustível</div>
+                                        <div class="text-xs text-[var(--muted)]">10/02 · Transporte</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-semibold text-[var(--danger)]">- R$ 250,00</span>
+                                    <div class="text-[10px] text-[var(--muted)]">Variável</div>
+                                </div>
+                            </div>
+
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-[rgba(96,165,250,0.15)] flex items-center justify-center text-lg">📱</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Internet + Celular</div>
+                                        <div class="text-xs text-[var(--muted)]">12/02 · Serviços</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-semibold text-[var(--danger)]">- R$ 149,90</span>
+                                    <div class="text-[10px] text-[var(--muted)]">Fixa</div>
+                                </div>
+                            </div>
+
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-[rgba(255,217,61,0.15)] flex items-center justify-center text-lg">🎬</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Cinema + Jantar</div>
+                                        <div class="text-xs text-[var(--muted)]">14/02 · Lazer</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm font-semibold text-[var(--danger)]">- R$ 185,00</span>
+                                    <div class="text-[10px] text-[var(--muted)]">Variável</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 text-center">
+                            <span class="text-xs text-[var(--accent)] cursor-pointer hover:underline">Ver todos os 24 lançamentos →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Tab -->
+                <div class="tab-content" id="tab-goals">
+                    <div class="glass-card p-6 sm:p-8 dashboard-card">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Metas & Reservas</h3>
+                                <p class="text-sm text-[var(--muted)]">Acompanhe seus objetivos financeiros</p>
+                            </div>
+                            <button class="px-4 py-2 bg-[var(--accent)] text-[var(--bg)] rounded-lg text-sm font-semibold flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Nova Meta
+                            </button>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Goal 1 -->
+                            <div class="bg-[var(--bg)] rounded-2xl p-5 border border-[var(--border)] transition-all hover:border-[rgba(0,212,170,0.3)]">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="text-2xl">🏖️</div>
+                                        <div>
+                                            <h4 class="font-semibold text-sm">Viagem de Férias</h4>
+                                            <span class="text-xs text-[var(--muted)]">Meta: Dez 2026</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-[rgba(0,212,170,0.1)] text-[var(--accent)] rounded-lg text-xs font-semibold">62%</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-[var(--muted)] mb-2">
+                                    <span>R$ 3.100 guardados</span>
+                                    <span>R$ 5.000</span>
+                                </div>
+                                <div class="w-full h-3 bg-[var(--border)] rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-[var(--accent)] to-[#00b894] rounded-full transition-all duration-1000" style="width: 62%"></div>
+                                </div>
+                                <div class="mt-3 flex items-center gap-2">
+                                    <span class="text-xs text-[var(--muted)]">+R$ 350/mês para atingir</span>
+                                </div>
+                            </div>
+
+                            <!-- Goal 2 -->
+                            <div class="bg-[var(--bg)] rounded-2xl p-5 border border-[var(--border)] transition-all hover:border-[rgba(167,139,250,0.3)]">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="text-2xl">🛡️</div>
+                                        <div>
+                                            <h4 class="font-semibold text-sm">Reserva de Emergência</h4>
+                                            <span class="text-xs text-[var(--muted)]">Meta: Contínua</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-[rgba(167,139,250,0.1)] text-[var(--purple)] rounded-lg text-xs font-semibold">45%</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-[var(--muted)] mb-2">
+                                    <span>R$ 5.625 guardados</span>
+                                    <span>R$ 12.500</span>
+                                </div>
+                                <div class="w-full h-3 bg-[var(--border)] rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-[var(--purple)] to-[#8b5cf6] rounded-full transition-all duration-1000" style="width: 45%"></div>
+                                </div>
+                                <div class="mt-3 flex items-center gap-2">
+                                    <span class="text-xs text-[var(--muted)]">3 meses de despesas cobertas</span>
+                                </div>
+                            </div>
+
+                            <!-- Goal 3 -->
+                            <div class="bg-[var(--bg)] rounded-2xl p-5 border border-[var(--border)] transition-all hover:border-[rgba(96,165,250,0.3)]">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="text-2xl">💻</div>
+                                        <div>
+                                            <h4 class="font-semibold text-sm">Notebook Novo</h4>
+                                            <span class="text-xs text-[var(--muted)]">Meta: Abr 2026</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-[rgba(96,165,250,0.1)] text-[var(--blue)] rounded-lg text-xs font-semibold">78%</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-[var(--muted)] mb-2">
+                                    <span>R$ 2.730 guardados</span>
+                                    <span>R$ 3.500</span>
+                                </div>
+                                <div class="w-full h-3 bg-[var(--border)] rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-[var(--blue)] to-[#3b82f6] rounded-full transition-all duration-1000" style="width: 78%"></div>
+                                </div>
+                                <div class="mt-3 flex items-center gap-2">
+                                    <span class="text-xs text-[var(--accent)]">🔥 Quase lá!</span>
+                                </div>
+                            </div>
+
+                            <!-- Goal 4 - Completed -->
+                            <div class="bg-[var(--bg)] rounded-2xl p-5 border border-[rgba(0,212,170,0.3)] transition-all">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="text-2xl">📚</div>
+                                        <div>
+                                            <h4 class="font-semibold text-sm">Curso de Inglês</h4>
+                                            <span class="text-xs text-[var(--accent)]">✓ Concluída</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-[rgba(0,212,170,0.15)] text-[var(--accent)] rounded-lg text-xs font-semibold">100%</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-[var(--muted)] mb-2">
+                                    <span>R$ 1.800 guardados</span>
+                                    <span>R$ 1.800</span>
+                                </div>
+                                <div class="w-full h-3 bg-[var(--border)] rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-[var(--accent)] to-[#00b894] rounded-full" style="width: 100%"></div>
+                                </div>
+                                <div class="mt-3 flex items-center gap-2">
+                                    <span class="text-xs text-[var(--accent)]">🎉 Meta atingida em Jan/2026!</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Reserve -->
+                        <div class="mt-6 bg-[var(--bg)] rounded-2xl p-5 border border-[var(--border)]">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-semibold">Reserva Mensal Automática</h4>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm text-[var(--accent)] font-bold">R$ 637,50</span>
+                                    <span class="text-xs text-[var(--muted)]">/ mês</span>
+                                </div>
+                            </div>
+                            <div class="text-xs text-[var(--muted)]">15% da receita é separado automaticamente para suas metas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VR Tab -->
+                <div class="tab-content" id="tab-vr">
+                    <div class="glass-card p-6 sm:p-8 dashboard-card">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Vale Refeição</h3>
+                                <p class="text-sm text-[var(--muted)]">Controle dedicado do seu VR</p>
+                            </div>
+                            <div class="px-4 py-2 bg-[rgba(167,139,250,0.1)] border border-[rgba(167,139,250,0.3)] rounded-xl">
+                                <span class="text-xs text-[var(--muted)]">Saldo disponível</span>
+                                <div class="text-xl font-bold text-[var(--purple)]">R$ 485,20</div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-[var(--bg)] rounded-xl p-4 text-center">
+                                <div class="text-xs text-[var(--muted)] mb-1">Crédito Mensal</div>
+                                <div class="text-lg font-bold text-[var(--accent)]">R$ 880,00</div>
+                            </div>
+                            <div class="bg-[var(--bg)] rounded-xl p-4 text-center">
+                                <div class="text-xs text-[var(--muted)] mb-1">Gasto até agora</div>
+                                <div class="text-lg font-bold text-[var(--danger)]">R$ 394,80</div>
+                            </div>
+                            <div class="bg-[var(--bg)] rounded-xl p-4 text-center">
+                                <div class="text-xs text-[var(--muted)] mb-1">Média diária</div>
+                                <div class="text-lg font-bold text-[var(--warning)]">R$ 28,20</div>
+                            </div>
+                        </div>
+
+                        <!-- VR Usage Bar -->
+                        <div class="bg-[var(--bg)] rounded-xl p-5 mb-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-medium">Consumo do mês</span>
+                                <span class="text-xs text-[var(--muted)]">45% utilizado</span>
+                            </div>
+                            <div class="w-full h-4 bg-[var(--border)] rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[var(--purple)] to-[var(--blue)] rounded-full" style="width: 45%"></div>
+                            </div>
+                            <div class="flex justify-between mt-2">
+                                <span class="text-xs text-[var(--muted)]">Ideal: R$ 40/dia</span>
+                                <span class="text-xs text-[var(--accent)]">Você está dentro do orçamento! ✓</span>
+                            </div>
+                        </div>
+
+                        <!-- VR Transactions -->
+                        <div class="space-y-2">
+                            <div class="text-xs text-[var(--muted)] uppercase tracking-wider mb-2 px-2">Últimos gastos</div>
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-[rgba(167,139,250,0.15)] flex items-center justify-center text-sm">🍕</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Restaurante Sabor</div>
+                                        <div class="text-xs text-[var(--muted)]">Hoje, 12:30</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-[var(--danger)]">- R$ 32,90</span>
+                            </div>
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-[rgba(167,139,250,0.15)] flex items-center justify-center text-sm">🥗</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Padaria Central</div>
+                                        <div class="text-xs text-[var(--muted)]">Ontem, 07:45</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-[var(--danger)]">- R$ 18,50</span>
+                            </div>
+                            <div class="transaction-row flex items-center justify-between bg-[var(--bg)] rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-[rgba(167,139,250,0.15)] flex items-center justify-center text-sm">🍱</div>
+                                    <div>
+                                        <div class="text-sm font-medium">Marmita Fit</div>
+                                        <div class="text-xs text-[var(--muted)]">12/02, 12:15</div>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-[var(--danger)]">- R$ 25,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div class="tab-content" id="tab-analytics">
+                    <div class="glass-card p-6 sm:p-8 dashboard-card">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold">Análises</h3>
+                                <p class="text-sm text-[var(--muted)]">Insights sobre suas finanças</p>
+                            </div>
+                        </div>
+
+                        <!-- Insights Cards -->
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <div class="bg-[rgba(0,212,170,0.05)] border border-[rgba(0,212,170,0.15)] rounded-xl p-4">
+                                <div class="text-lg mb-2">📉</div>
+                                <h4 class="text-sm font-semibold mb-1">Gastos diminuíram</h4>
+                                <p class="text-xs text-[var(--muted)]">Seus gastos caíram 5% comparado ao mês anterior. Continue assim!</p>
+                            </div>
+                            <div class="bg-[rgba(255,217,61,0.05)] border border-[rgba(255,217,61,0.15)] rounded-xl p-4">
+                                <div class="text-lg mb-2">⚡</div>
+                                <h4 class="text-sm font-semibold mb-1">Atenção com lazer</h4>
+                                <p class="text-xs text-[var(--muted)]">Gastos com lazer aumentaram 18%. Considere revisar o orçamento.</p>
+                            </div>
+                            <div class="bg-[rgba(167,139,250,0.05)] border border-[rgba(167,139,250,0.15)] rounded-xl p-4">
+                                <div class="text-lg mb-2">🎯</div>
+                                <h4 class="text-sm font-semibold mb-1">Meta próxima</h4>
+                                <p class="text-xs text-[var(--muted)]">Faltam R$ 770 para a meta do Notebook. Previsão: Março.</p>
+                            </div>
+                        </div>
+
+                        <!-- Comparison Chart -->
+                        <div class="bg-[var(--bg)] rounded-2xl p-5 mb-6">
+                            <span class="text-sm font-medium">Comparativo por Categoria</span>
+                            <div class="mt-4 space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-[var(--muted)]">🏠 Moradia</span>
+                                        <span>R$ 1.200</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-[var(--border)] rounded-full overflow-hidden">
+                                        <div class="h-full bg-[var(--accent)] rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-[var(--muted)]">🍽️ Alimentação</span>
+                                        <span>R$ 680</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-[var(--border)] rounded-full overflow-hidden">
+                                        <div class="h-full bg-[var(--danger)] rounded-full" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-[var(--muted)]">🚗 Transporte</span>
+                                        <span>R$ 450</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-[var(--border)] rounded-full overflow-hidden">
+                                        <div class="h-full bg-[var(--purple)] rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-[var(--muted)]">🎬 Lazer</span>
+                                        <span>R$ 320</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-[var(--border)] rounded-full overflow-hidden">
+                                        <div class="h-full bg-[var(--warning)] rounded-full" style="width: 35%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-[var(--muted)]">📱 Serviços</span>
+                                        <span>R$ 149</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-[var(--border)] rounded-full overflow-hidden">
+                                        <div class="h-full bg-[var(--blue)] rounded-full" style="width: 20%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Summary -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-[var(--bg)] rounded-xl p-5">
+                                <span class="text-sm font-medium">Saúde Financeira</span>
+                                <div class="flex items-center justify-center my-4">
+                                    <div class="relative">
+                                        <svg width="120" height="120" viewBox="0 0 120 120">
+                                            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--border)" stroke-width="10" stroke-linecap="round"/>
+                                            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+                                                stroke-dasharray="226" stroke-dashoffset="56" transform="rotate(-90 60 60)"
+                                                class="progress-ring"/>
+                                        </svg>
+                                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                            <span class="text-2xl font-bold text-[var(--accent)]">75</span>
+                                            <span class="text-[10px] text-[var(--muted)]">Pontos</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center text-xs text-[var(--accent)]">Boa! Acima da média</div>
+                            </div>
+                            <div class="bg-[var(--bg)] rounded-xl p-5">
+                                <span class="text-sm font-medium">Previsão próximo mês</span>
+                                <div class="mt-4 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs text-[var(--muted)]">Receita prevista</span>
+                                        <span class="text-sm font-semibold text-[var(--accent)]">R$ 4.250</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs text-[var(--muted)]">Despesas fixas</span>
+                                        <span class="text-sm font-semibold text-[var(--danger)]">R$ 1.950</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs text-[var(--muted)]">Reserva automática</span>
+                                        <span class="text-sm font-semibold text-[var(--purple)]">R$ 637</span>
+                                    </div>
+                                    <div class="border-t border-[var(--border)] pt-2 flex items-center justify-between">
+                                        <span class="text-xs font-medium">Livre para gastar</span>
+                                        <span class="text-sm font-bold">R$ 1.663</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interface Section -->
+    <section class="py-24 relative bg-[var(--bg-elevated)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass-card p-8 sm:p-12 animate-fade-in">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-[var(--accent)] text-sm font-medium uppercase tracking-wider">Interface</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold mt-3 mb-6">Pensada para você</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-[rgba(0,212,170,0.1)] flex items-center justify-center transition-all group-hover:bg-[rgba(0,212,170,0.2)] group-hover:scale-110">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-medium text-sm">Tema escuro premium</span>
+                                    <p class="text-xs text-[var(--muted)]">Conforto visual em qualquer horário</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-[rgba(0,212,170,0.1)] flex items-center justify-center transition-all group-hover:bg-[rgba(0,212,170,0.2)] group-hover:scale-110">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-medium text-sm">100% responsivo</span>
+                                    <p class="text-xs text-[var(--muted)]">Funciona perfeito no celular, tablet e desktop</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-[rgba(0,212,170,0.1)] flex items-center justify-center transition-all group-hover:bg-[rgba(0,212,170,0.2)] group-hover:scale-110">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-medium text-sm">Navegação intuitiva</span>
+                                    <p class="text-xs text-[var(--muted)]">Encontre tudo em no máximo 2 cliques</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-[rgba(0,212,170,0.1)] flex items-center justify-center transition-all group-hover:bg-[rgba(0,212,170,0.2)] group-hover:scale-110">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-medium text-sm">Dados seguros na nuvem</span>
+                                    <p class="text-xs text-[var(--muted)]">Seus dados protegidos com criptografia</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-[rgba(0,212,170,0.1)] flex items-center justify-center transition-all group-hover:bg-[rgba(0,212,170,0.2)] group-hover:scale-110">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="font-medium text-sm">Atualizações constantes</span>
+                                    <p class="text-xs text-[var(--muted)]">Novas funcionalidades toda semana</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-[var(--bg)] rounded-2xl p-6 relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-[var(--danger)]"></div>
+                            <div class="w-3 h-3 rounded-full bg-[var(--warning)]"></div>
+                            <div class="w-3 h-3 rounded-full bg-[var(--accent)]"></div>
+                            <span class="text-xs text-[var(--muted)] ml-2">controlfinancepro.app</span>
+                        </div>
+                        <!-- Simulated App UI -->
+                        <div class="space-y-3">
+                            <div class="flex gap-3">
+                                <div class="w-1/3">
+                                    <div class="h-3 bg-[var(--border)] rounded w-full shimmer-bg"></div>
+                                    <div class="h-6 bg-[rgba(0,212,170,0.2)] rounded mt-2"></div>
+                                </div>
+                                <div class="w-1/3">
+                                    <div class="h-3 bg-[var(--border)] rounded w-full shimmer-bg" style="animation-delay: 0.5s"></div>
+                                    <div class="h-6 bg-[rgba(255,107,107,0.2)] rounded mt-2"></div>
+                                </div>
+                                <div class="w-1/3">
+                                    <div class="h-3 bg-[var(--border)] rounded w-full shimmer-bg" style="animation-delay: 1s"></div>
+                                    <div class="h-6 bg-[rgba(167,139,250,0.2)] rounded mt-2"></div>
+                                </div>
+                            </div>
+                            <div class="h-24 bg-[var(--border)] rounded-xl mt-4 relative overflow-hidden shimmer-bg" style="animation-delay: 1.5s"></div>
+                            <div class="grid grid-cols-2 gap-3 mt-4">
+                                <div class="h-16 bg-[var(--border)] rounded-xl shimmer-bg" style="animation-delay: 2s"></div>
+                                <div class="h-16 bg-[var(--border)] rounded-xl shimmer-bg" style="animation-delay: 2.5s"></div>
+                            </div>
+                            <div class="space-y-2 mt-4">
+                                <div class="h-10 bg-[var(--border)] rounded-lg shimmer-bg" style="animation-delay: 3s"></div>
+                                <div class="h-10 bg-[var(--border)] rounded-lg shimmer-bg" style="animation-delay: 3.5s"></div>
+                                <div class="h-10 bg-[var(--border)] rounded-lg shimmer-bg" style="animation-delay: 4s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="planos" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in">
+                <span class="text-[var(--accent)] text-sm font-medium uppercase tracking-wider">Planos</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">Escolha o plano ideal</h2>
+                <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto">
+                    Invista na sua organização financeira. Todos os planos incluem todas as funcionalidades.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Monthly -->
+                <div class="pricing-card p-8 animate-fade-in">
+                    <div class="text-center mb-8">
+                        <h3 class="text-lg font-semibold mb-2">Mensal</h3>
+                        <div class="flex items-end justify-center gap-1">
+                            <span class="text-4xl font-bold">R$ 9,98</span>
+                            <span class="text-[var(--muted)] mb-1">/mês</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Dashboard completo
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Lançamentos ilimitados
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Controle de VR
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Metas e reservas
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Análises e insights
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/5511985506908?text=Olá! Tenho interesse no plano Mensal do ControlFinancePro (R$ 9,98/mês)" target="_blank" class="btn-secondary w-full block text-center">
+                        Assinar
+                    </a>
+                </div>
+
+                <!-- Quarterly - Featured -->
+                <div class="pricing-card featured p-8 animate-fade-in delay-100 relative">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1 bg-[var(--accent)] text-[var(--bg)] text-xs font-bold rounded-full">
+                        POPULAR
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-lg font-semibold mb-2">Trimestral</h3>
+                        <div class="flex items-end justify-center gap-1">
+                            <span class="text-4xl font-bold">R$ 25,99</span>
+                            <span class="text-[var(--muted)] mb-1">/3 meses</span>
+                        </div>
+                        <p class="text-xs text-[var(--accent)] mt-2">Economize 13%</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Dashboard completo
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Lançamentos ilimitados
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Controle de VR
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Metas e reservas
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Análises e insights
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/5511985506908?text=Olá! Tenho interesse no plano Trimestral do ControlFinancePro (R$ 25,99)" target="_blank" class="btn-primary w-full block text-center">
+                        Assinar
+                    </a>
+                </div>
+
+                <!-- Annual -->
+                <div class="pricing-card p-8 animate-fade-in delay-200">
+                    <div class="text-center mb-8">
+                        <h3 class="text-lg font-semibold mb-2">Anual</h3>
+                        <div class="flex items-end justify-center gap-1">
+                            <span class="text-4xl font-bold">R$ 69,99</span>
+                            <span class="text-[var(--muted)] mb-1">/ano</span>
+                        </div>
+                        <p class="text-xs text-[var(--accent)] mt-2">Economize 42%</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Dashboard completo
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Lançamentos ilimitados
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Controle de VR
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Metas e reservas
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Análises e insights
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/5511985506908?text=Olá! Tenho interesse no plano Anual do ControlFinancePro (R$ 69,99)" target="_blank" class="btn-secondary w-full block text-center">
+                        Assinar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative bg-[var(--bg-elevated)]">
+        <div class="max-w-4xl mx-auto px-6 text-center animate-fade-in">
+            <div class="glass-card p-10 sm:p-16 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                    Pronto para organizar suas finanças?
+                </h2>
+                <p class="text-[var(--muted)] text-lg mb-10 max-w-2xl mx-auto">
+                    Comece hoje mesmo a ter controle real sobre seu dinheiro. 
+                    Nossa equipe está pronta para ajudar você.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="https://controlfinancepro.vercel.app/" target="_blank" class="btn-primary text-lg px-8 py-4">
+                        Acessar Sistema →
+                    </a>
+                    <a href="https://wa.me/5511985506908?text=Olá! Gostaria de saber mais sobre o ControlFinancePro" target="_blank" class="whatsapp-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Falar no WhatsApp
+                    </a>
+                </div>
+
+                <p class="text-sm text-[var(--muted)]">
+                    📱 Atendimento via WhatsApp: (11) 98550-6908
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[#00b894] flex items-center justify-center">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0a0f" stroke-width="2.5">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <span class="font-semibold">ControlFinancePro</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="https://controlfinancepro.vercel.app/" target="_blank" class="text-sm text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Acessar Sistema</a>
+                    <a href="https://wa.me/5511985506908" target="_blank" class="text-sm text-[var(--muted)] hover:text-[var(--fg)] transition-colors">Contato</a>
+                </div>
+
+                <p class="text-sm text-[var(--muted)]">© 2025 ControlFinancePro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (menuBtn && mobileMenu && closeMenuBtn) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+            closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+            });
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const delay = el.classList.contains('delay-100') ? 100 :
+                                  el.classList.contains('delay-200') ? 200 :
+                                  el.classList.contains('delay-300') ? 300 :
+                                  el.classList.contains('delay-400') ? 400 :
+                                  el.classList.contains('delay-500') ? 500 :
+                                  el.classList.contains('delay-600') ? 600 :
+                                  el.classList.contains('delay-700') ? 700 : 0;
+                    
+                    setTimeout(() => el.classList.add('visible'), delay);
+                    observer.unobserve(el);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-in, .animate-fade-left, .animate-fade-right, .animate-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animate chart bars
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.mini-chart-bar');
+                    bars.forEach((bar, i) => {
+                        setTimeout(() => bar.classList.add('animated'), i * 100);
+                    });
+                    chartObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const heroChart = document.getElementById('heroChart');
+        if (heroChart) chartObserver.observe(heroChart);
+
+        // Animate line chart
+        const lineChartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.line-chart-path').forEach((path, i) => {
+                        setTimeout(() => path.classList.add('animated'), i * 300);
+                    });
+                    lineChartObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const lineChart = document.getElementById('lineChart');
+        if (lineChart) lineChartObserver.observe(lineChart);
+
+        // Counter animation
+        function animateCounter(el, target, duration = 2000) {
+            const start = 0;
+            const startTime = performance.now();
+            const isFloat = target % 1 !== 0;
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = start + (target - start) * eased;
+                
+                if (isFloat) {
+                    el.textContent = current.toFixed(1);
+                } else {
+                    el.textContent = Math.floor(current) + '+';
+                }
+                
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            
+            requestAnimationFrame(update);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseFloat(entry.target.dataset.count);
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+        // Tab System
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.dataset.tab;
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    content.style.display = 'none';
+                });
+                
+                const target = document.getElementById('tab-' + targetTab);
+                if (target) {
+                    target.style.display = 'block';
+                    // Trigger reflow
+                    target.offsetHeight;
+                    requestAnimationFrame(() => {
+                        target.classList.add('active');
+                    });
+                    
+                    // Animate charts in the tab
+                    const charts = target.querySelectorAll('.mini-chart-bar');
+                    charts.forEach((bar, i) => {
+                        setTimeout(() => bar.classList.add('animated'), i * 80);
+                    });
+                    
+                    const lines = target.querySelectorAll('.line-chart-path');
+                    lines.forEach((path, i) => {
+                        setTimeout(() => path.classList.add('animated'), i * 300);
+                    });
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const pos = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: pos, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Parallax orbs
+        let ticking = false;
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.gradient-orb').forEach((orb, i) => {
+                const speed = (i + 1) * 0.05;
+                const direction = i % 2 === 0 ? 1 : -1;
+                orb.style.transform = `translateY(${scrolled * speed * direction}px)`;
+            });
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
