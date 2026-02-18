@@ -613,6 +613,24 @@
                         </span>
                         <br>confusas.
                     </h1>
+
+<!-- Oferta Inicial -->
+<div class="bg-[var(--card)] border border-[var(--accent)] rounded-xl p-4 mb-6 text-center">
+    <p class="text-sm text-[var(--muted)]">Oferta especial por tempo limitado</p>
+    <p class="text-lg font-bold text-[var(--accent)]">
+        Compre já por apenas R$ 19,90
+    </p>
+    <div id="timer" class="text-[var(--danger)] font-semibold mt-1">
+        Oferta expira em: 05:00
+    </div>
+         <a href="https://wa.me/5511985506908?text=Quero%20o%20plano%20vitalício%20por%2019,90" 
+               target="_blank" 
+               class="whatsapp-btn w-full justify-center">
+                Compre agora!
+            </a>
+    </a>
+</div>
+
                     
                     <p class="text-lg text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
                         Organize suas finanças de forma simples e inteligente. Controle gastos, 
@@ -1789,132 +1807,46 @@
     </section>
 
     <!-- Pricing Section -->
-    <section id="planos" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16 animate-fade-in">
-                <span class="text-[var(--accent)] text-sm font-medium uppercase tracking-wider">Planos</span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">Escolha o plano ideal</h2>
-                <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto">
-                    Invista na sua organização financeira. Todos os planos incluem todas as funcionalidades.
-                </p>
+    
+<section id="planos" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Oferta Especial</h2>
+        <p class="text-[var(--muted)] mb-12">Garanta agora acesso vitalício com desconto exclusivo.</p>
+
+        <div class="pricing-card featured p-8 text-center max-w-md mx-auto">
+            <div class="bg-[rgba(255,215,0,0.1)] border border-[var(--warning)] text-[var(--warning)] text-xs px-3 py-1 rounded-full inline-block mb-4">
+                🔥 Oferta Exclusiva
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <!-- Monthly -->
-                <div class="pricing-card p-8 animate-fade-in">
-                    <div class="text-center mb-8">
-                        <h3 class="text-lg font-semibold mb-2">Mensal</h3>
-                        <div class="flex items-end justify-center gap-1">
-                            <span class="text-4xl font-bold">R$ 9,98</span>
-                            <span class="text-[var(--muted)] mb-1">/mês</span>
-                        </div>
-                    </div>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Dashboard completo
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Lançamentos ilimitados
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Controle de VR
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Metas e reservas
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Análises e insights
-                        </li>
-                    </ul>
-                    <a href="https://wa.me/5511985506908?text=Olá! Tenho interesse no plano Mensal do ControlFinancePro (R$ 9,98/mês)" target="_blank" class="btn-secondary w-full block text-center">
-                        Assinar
-                    </a>
-                </div>
+            <h3 class="text-2xl font-bold mb-4">Plano Vitalício</h3>
 
-                <!-- Quarterly - Featured -->
-                <div class="pricing-card featured p-8 animate-fade-in delay-100 relative">
-                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1 bg-[var(--accent)] text-[var(--bg)] text-xs font-bold rounded-full">
-                        POPULAR
-                    </div>
-                    <div class="text-center mb-8">
-                        <h3 class="text-lg font-semibold mb-2">Trimestral</h3>
-                        <div class="flex items-end justify-center gap-1">
-                            <span class="text-4xl font-bold">R$ 25,99</span>
-                            <span class="text-[var(--muted)] mb-1">/3 meses</span>
-                        </div>
-                        <p class="text-xs text-[var(--accent)] mt-2">Economize 13%</p>
-                    </div>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Dashboard completo
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Lançamentos ilimitados
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Controle de VR
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Metas e reservas
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Análises e insights
-                        </li>
-                    </ul>
-                    <a href="https://wa.me/5511985506908?text=Olá! Tenho interesse no plano Trimestral do ControlFinancePro (R$ 25,99)" target="_blank" class="btn-primary w-full block text-center">
-                        Assinar
-                    </a>
-                </div>
-
-                <!-- Annual -->
-                <div class="pricing-card p-8 animate-fade-in delay-200">
-                    <div class="text-center mb-8">
-                        <h3 class="text-lg font-semibold mb-2">Anual</h3>
-                        <div class="flex items-end justify-center gap-1">
-                            <span class="text-4xl font-bold">R$ 69,99</span>
-                            <span class="text-[var(--muted)] mb-1">/ano</span>
-                        </div>
-                        <p class="text-xs text-[var(--accent)] mt-2">Economize 42%</p>
-                    </div>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Dashboard completo
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Lançamentos ilimitados
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Controle de VR
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Metas e reservas
-                        </li>
-                        <li class="flex items-center gap-3 text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Análises e insights
-                        </li>
-                    </ul>
-                    <a href="https://wa.me/5511985506908?text=Olá! Tenho interesse no plano Anual do ControlFinancePro (R$ 69,99)" target="_blank" class="btn-secondary w-full block text-center">
-                        Assinar
-                    </a>
-                </div>
+            <div class="text-lg text-[var(--muted)] line-through mb-2">
+                de R$ 69,99
             </div>
+
+            <div class="text-4xl font-bold text-[var(--accent)] mb-4">
+                por R$ 19,99
+            </div>
+
+            <p class="text-[var(--warning)] font-semibold mb-6">
+                Promoção para você primeiro cliente — válido por 5 minutos!
+            </p>
+
+            <ul class="text-sm text-[var(--muted)] mb-6 space-y-2">
+                <li>✔ Acesso vitalício</li>
+                <li>✔ Atualizações gratuitas para sempre</li>
+                <li>✔ Sem mensalidade</li>
+            </ul>
+
+            <a href="https://wa.me/5511985506908?text=Quero%20o%20plano%20vitalício%20por%2019,99" 
+               target="_blank" 
+               class="whatsapp-btn w-full justify-center">
+                Chamar agora
+            </a>
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- CTA Section -->
     <section class="py-24 relative bg-[var(--bg-elevated)]">
@@ -2158,5 +2090,27 @@
             }
         });
     </script>
+
+<script>
+let time = 300;
+const timerElement = document.getElementById("timer");
+
+function updateTimer() {
+    if (!timerElement) return;
+    const minutes = Math.floor(time / 60);
+    const seconds = time % 60;
+    timerElement.textContent =
+        "Oferta expira em: " +
+        String(minutes).padStart(2, '0') + ":" +
+        String(seconds).padStart(2, '0');
+
+    if (time > 0) {
+        time--;
+    }
+}
+
+setInterval(updateTimer, 1000);
+</script>
+
 </body>
 </html>
